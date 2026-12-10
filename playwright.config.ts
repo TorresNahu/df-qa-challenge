@@ -4,9 +4,10 @@ import { defineConfig, devices } from '@playwright/test';
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+import dotenv from 'dotenv';
+import path from 'path';
+// Values already set in the environment (for example in CI) take precedence over the file.
+dotenv.config({ path: path.resolve(__dirname, 'config', '.env'), quiet: true });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -34,18 +35,30 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    /* API health checks: no browser, no login. Run with `npm run test:api`. */
+    {
+      name: 'api-health',
+      testDir: './tests/api',
+      use: {
+        baseURL: process.env.BASE_API_URL,
+      },
+    },
+
     {
       name: 'chromium',
+      testIgnore: '**/api/**',
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'firefox',
+      testIgnore: '**/api/**',
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      testIgnore: '**/api/**',
       use: { ...devices['Desktop Safari'] },
     },
 
