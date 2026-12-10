@@ -39,8 +39,35 @@ export default defineConfig({
     {
       name: 'api-health',
       testDir: './tests/api',
+      testMatch: 'health.spec.ts',
       use: {
         baseURL: process.env.BASE_API_URL,
+      },
+    },
+
+    /*
+     * Authenticated API tests. api-setup logs in once per role (tests/api/auth.setup.ts)
+     * and saves the token to playwright/.auth/<role>.json.
+     * Traces are off: they would store the password and the bearer token, and CI uploads the report.
+     */
+    {
+      name: 'api-setup',
+      testDir: './tests/api',
+      testMatch: /.*\.setup\.ts/,
+      use: {
+        baseURL: process.env.BASE_API_URL,
+        trace: 'off',
+      },
+    },
+
+    {
+      name: 'api',
+      testDir: './tests/api',
+      testIgnore: 'health.spec.ts',
+      dependencies: ['api-setup'],
+      use: {
+        baseURL: process.env.BASE_API_URL,
+        trace: 'off',
       },
     },
 
