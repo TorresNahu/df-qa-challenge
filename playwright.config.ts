@@ -6,6 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 import dotenv from 'dotenv';
 import path from 'path';
+import { uiSessionPath } from './fixtures/roles';
 // Values already set in the environment (for example in CI) take precedence over the file.
 dotenv.config({ path: path.resolve(__dirname, 'config', '.env'), quiet: true });
 
@@ -29,8 +30,8 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    /* Traces store request headers (bearer token), so none on CI, where the report is uploaded. */
+    trace: process.env.CI ? 'off' : 'retain-on-failure',
   },
 
   /* Configure projects for major browsers */
@@ -71,22 +72,28 @@ export default defineConfig({
       },
     },
 
+    /* UI: ui-setup logs in once per role (tests/ui/auth.setup.ts); traces off because it types the password. */
+    {
+      name: 'ui-setup',
+      testDir: './tests/ui',
+      testMatch: /.*\.setup\.ts/,
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: process.env.BASE_URL,
+        trace: 'off',
+      },
+    },
+
+    /* Chromium only during the challenge (Firefox and WebKit removed on purpose). */
     {
       name: 'chromium',
       testIgnore: '**/api/**',
-      use: { ...devices['Desktop Chrome'] },
-    },
-
-    {
-      name: 'firefox',
-      testIgnore: '**/api/**',
-      use: { ...devices['Desktop Firefox'] },
-    },
-
-    {
-      name: 'webkit',
-      testIgnore: '**/api/**',
-      use: { ...devices['Desktop Safari'] },
+      dependencies: ['ui-setup'],
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: process.env.BASE_URL,
+        storageState: uiSessionPath('standard'),
+      },
     },
 
     /* Test against mobile viewports. */

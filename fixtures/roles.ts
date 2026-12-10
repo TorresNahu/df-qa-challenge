@@ -30,3 +30,9 @@ export function apiSessionPath(role: Role | string): string {
   const name = typeof role === 'string' ? role : role.name;
   return path.resolve(__dirname, '..', 'playwright', '.auth', `${name}.json`);
 }
+
+/** playwright/.auth/<role>.ui.json: browser storageState (token in localStorage "jwt"), gitignored. */
+export function uiSessionPath(role: Role | string): string {
+  const name = typeof role === 'string' ? role : role.name;
+  return path.resolve(__dirname, '..', 'playwright', '.auth', `${name}.ui.json`);
+}
