@@ -17,11 +17,13 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
-    - name: Run API health checks
+    - name: Run API tests
       run: npm run test:api
       env:
-        # Repository variable (Settings > Secrets and variables > Actions > Variables).
+        # Repository variable and secrets (Settings > Secrets and variables > Actions).
         BASE_API_URL: ${{ vars.BASE_API_URL }}
+        STANDARD_USER: ${{ secrets.STANDARD_USER }}
+        STANDARD_PASSWORD: ${{ secrets.STANDARD_PASSWORD }}
     - name: Run Playwright tests
       if: ${{ !cancelled() }}
       run: npx playwright test --project=chromium --project=firefox --project=webkit
