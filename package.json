@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test:api": "playwright test --project=api-health"
+    "test:api": "playwright test --project=api-health --project=api"
   },
   "keywords": [],
   "author": "",
