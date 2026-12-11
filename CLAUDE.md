@@ -9,8 +9,10 @@ QA automation for the Digital Forces "portal" (React frontend, Java backend with
 - GitHub Actions workflow in `.github/workflows/playwright.yml` (prepared; no pipeline access during the challenge)
 
 ## Commands
-- Install: `npm ci && npx playwright install --with-deps`
-- All tests: `npx playwright test`
+- Install: `npm ci && npx playwright install --with-deps chromium`
+- All tests: `npx playwright test` (dev by default)
+- Per environment: `npm run test:dev` / `npm run test:stg`; filters go after `--`, e.g. `npm run test:stg -- --grep @smoke`
+- API only: `npm run test:api`
 - Smoke: `npx playwright test --grep @smoke`
 - Debug: `npx playwright test --ui` / open traces with `npx playwright show-trace`
 
@@ -23,7 +25,7 @@ QA automation for the Digital Forces "portal" (React frontend, Java backend with
 - `notes/` daily notes and hours log (not for the client)
 
 ## Rules
-- Credentials only in `.env` (gitignored). Never print, log or commit them.
+- Credentials only in `config/.env.<env>` (gitignored; template `config/.env.example`). Select the environment with `TEST_ENV` (default `dev`). Never print, log or commit them.
 - Shared dev database: create data only with the prefix `QA-NT-` and delete only that data.
 - Locators: `getByTestId` > `getByRole` > `getByLabel`. No XPath, no CSS chains tied to layout.
 - Page locators are `readonly` fields assigned in the constructor; no assertions in page objects.
