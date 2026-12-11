@@ -35,10 +35,6 @@ export const apis: ApiDefinition[] = [
     name: 'Reports API - v1',
     versionPath: '/reports/Info/GetVersion',
     tags: ['@reports'],
-    knownIssue: {
-      findingId: 'F-01',
-      summary: 'Reports API returns 500 (reports-api:8080 connection refused)',
-    },
   },
   { name: 'Plant Dashboard API - v1', versionPath: '/plant-dashboard/Info/GetVersion' },
   { name: 'Daily Plant Report API - v1', versionPath: '/daily-plant-report/Info/GetVersion' },
