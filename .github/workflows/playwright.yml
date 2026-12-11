@@ -22,6 +22,9 @@ jobs:
         node-version: lts/*
     - name: Install dependencies
       run: npm ci
+    - name: Type check
+      id: typecheck
+      run: npm run typecheck
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps chromium
     - name: Run API tests
@@ -29,7 +32,8 @@ jobs:
       env:
         PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/api
     - name: Run UI tests
-      if: ${{ !cancelled() }}
+      # Still runs when the API tests fail, but not when the type check failed (Chromium would not be installed).
+      if: ${{ !cancelled() && steps.typecheck.outcome == 'success' }}
       run: npx playwright test --project=chromium
       env:
         PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/ui

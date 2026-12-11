@@ -6,7 +6,8 @@
   "scripts": {
     "test:api": "playwright test --project=api-health --project=api",
     "test:dev": "cross-env TEST_ENV=dev playwright test",
-    "test:stg": "cross-env TEST_ENV=stg playwright test"
+    "test:stg": "cross-env TEST_ENV=stg playwright test",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
