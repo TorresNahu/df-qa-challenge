@@ -25,6 +25,10 @@ application behavior.
   - Includes a comment with the step text before each step execution. Do not duplicate comments if step requires
     multiple actions.
   - Always use best practices from the log when generating tests.
+  - Read `.claude/skills/page-objects/SKILL.md` and use the page objects in `pages/` for every interaction and
+    assertion they already cover. You cannot create files in `pages/`: when a page object or locator field is
+    missing, use an inline locator (`getByTestId` > `getByRole` > `getByLabel`) and list the missing page object
+    fields at the end of your reply so they can be added.
 
    <example-generation>
    For following plan:
