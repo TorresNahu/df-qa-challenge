@@ -1,16 +1,24 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
 /** Portal login screen (/login). Never log the credentials passed to login(). */
-export class LoginPage {
-  constructor(private readonly page: Page) {}
+export class LoginPage extends BasePage {
+  protected readonly path = '/login';
 
-  async goto() {
-    await this.page.goto('/login');
+  readonly loginUsername: Locator;
+  readonly loginPassword: Locator;
+  readonly loginSubmitButton: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.loginUsername = page.getByTestId('auth-login-username');
+    this.loginPassword = page.getByTestId('auth-login-password');
+    this.loginSubmitButton = page.getByTestId('auth-login-submit');
   }
 
   async login(userName: string, password: string) {
-    await this.page.getByTestId('auth-login-username').fill(userName);
-    await this.page.getByTestId('auth-login-password').fill(password);
-    await this.page.getByTestId('auth-login-submit').click();
+    await this.loginUsername.fill(userName);
+    await this.loginPassword.fill(password);
+    await this.loginSubmitButton.click();
   }
 }
