@@ -11,8 +11,8 @@ QA automation for the Digital Forces "portal" (React frontend, Java backend with
 ## Commands
 - Install: `npm ci && npx playwright install --with-deps chromium`
 - All tests: `npx playwright test` (dev by default)
-- Per environment: `npm run test:dev` / `npm run test:stg`; filters go after `--`, e.g. `npm run test:stg -- --grep @smoke`
-- API only: `npm run test:api`
+- Scripts are named `<env>:<action>`: `npm run dev:test` / `npm run stg:test`, `npm run dev:debug`; filters go after `--`, e.g. `npm run stg:test -- --grep @smoke`
+- API only: `npm run dev:api` / `npm run stg:api`
 - Smoke: `npx playwright test --grep @smoke`
 - Debug: `npx playwright test --ui` / open traces with `npx playwright show-trace`
 

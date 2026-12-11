@@ -39,7 +39,7 @@ export default defineConfig({
 
   /* Projects: API checks (no browser), API and UI login setups, UI tests on Chromium. */
   projects: [
-    /* API health checks: no browser, no login. Run with `npm run test:api`. */
+    /* API health checks: no browser, no login. Run with `npm run dev:api`. */
     {
       name: 'api-health',
       testDir: './tests/api',

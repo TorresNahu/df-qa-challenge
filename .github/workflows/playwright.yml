@@ -28,7 +28,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps chromium
     - name: Run API tests
-      run: npm run test:api
+      run: npm run dev:api
       env:
         PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/api
     - name: Run UI tests

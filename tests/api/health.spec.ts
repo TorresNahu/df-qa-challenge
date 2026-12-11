@@ -3,7 +3,7 @@ import { apis } from './data/apis';
 
 /**
  * API health checks against the environment selected by TEST_ENV.
- * Read-only GETs, no browser, no login. Run with `npm run test:api`.
+ * Read-only GETs, no browser, no login. Run with `npm run dev:api`.
  */
 
 const MAX_RESPONSE_MS = 3_000;

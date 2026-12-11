@@ -4,10 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test:api": "playwright test --project=api-health --project=api",
-    "test:dev": "cross-env TEST_ENV=dev playwright test",
-    "test:stg": "cross-env TEST_ENV=stg playwright test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev:test": "cross-env TEST_ENV=dev playwright test",
+    "dev:api": "cross-env TEST_ENV=dev playwright test --project=api-health --project=api",
+    "stg:test": "cross-env TEST_ENV=stg playwright test",
+    "stg:api": "cross-env TEST_ENV=stg playwright test --project=api-health --project=api",
+    "dev:debug": "cross-env TEST_ENV=dev playwright test --debug"
   },
   "keywords": [],
   "author": "",
