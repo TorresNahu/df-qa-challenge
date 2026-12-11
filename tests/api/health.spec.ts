@@ -6,10 +6,6 @@ import { apis } from './data/apis';
  * Read-only GETs, no browser, no login. Run with `npm run test:api`.
  */
 
-if (!process.env.BASE_API_URL) {
-  throw new Error('BASE_API_URL is not set. Add it to config/.env (local) or to the CI environment.');
-}
-
 const MAX_RESPONSE_MS = 3_000;
 const REQUEST_TIMEOUT_MS = 10_000;
 

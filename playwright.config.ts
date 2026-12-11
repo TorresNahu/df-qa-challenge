@@ -7,8 +7,14 @@ import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 import path from 'path';
 import { uiSessionPath } from './fixtures/roles';
-// Values already set in the environment (for example in CI) take precedence over the file.
-dotenv.config({ path: path.resolve(__dirname, 'config', '.env'), quiet: true });
+// Environment: TEST_ENV (default dev) selects config/.env.<env>. Values already set (for example in CI) win over the file.
+const testEnv = process.env.TEST_ENV ?? 'dev';
+dotenv.config({ path: path.resolve(__dirname, 'config', `.env.${testEnv}`), quiet: true });
+
+const missing = ['BASE_URL', 'BASE_API_URL', 'STANDARD_USER', 'STANDARD_PASSWORD'].filter((name) => !process.env[name]);
+if (missing.length) {
+  throw new Error(`TEST_ENV=${testEnv}: ${missing.join(', ')} not set. Fill in config/.env.${testEnv} (template: config/.env.example).`);
+}
 
 /**
  * See https://playwright.dev/docs/test-configuration.
