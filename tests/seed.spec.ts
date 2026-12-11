@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { HomePage } from '../pages/HomePage';
 
 /**
  * Seed for the Playwright Test Agents (planner, generator, healer).
@@ -7,7 +8,8 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Test group', () => {
   test('seed', { tag: ['@smoke', '@roles'] }, async ({ page }) => {
-    await page.goto('/homepage');
-    await expect(page.getByTestId('nav-sidebar-home')).toBeVisible();
+    const homePage = new HomePage(page);
+    await homePage.goto();
+    await expect(homePage.navSidebarHome).toBeVisible();
   });
 });
