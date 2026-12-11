@@ -47,6 +47,8 @@ export default defineConfig({
       name: 'api-health',
       testDir: './tests/api',
       testMatch: 'health.spec.ts',
+      // A retry would turn a slow response (the 3 s limit) into a green "flaky" result.
+      retries: 0,
       use: {
         baseURL: process.env.BASE_API_URL,
       },
