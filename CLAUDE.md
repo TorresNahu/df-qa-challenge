@@ -28,7 +28,7 @@ QA automation for the Digital Forces "portal" (React frontend, Java backend with
 - Credentials only in `config/.env.<env>` (gitignored; template `config/.env.example`). Select the environment with `TEST_ENV` (default `dev`). Never print, log or commit them.
 - Shared dev database: create data only with the prefix `QA-NT-` and delete only that data.
 - Locators: `getByTestId` > `getByRole` > `getByLabel`. No XPath, no CSS chains tied to layout.
-- Page locators are `readonly` fields assigned in the constructor; no assertions in page objects.
+- Page locators are `readonly` fields assigned in the constructor; tests use those fields and never call `page.getBy…` directly. No assertions in page objects.
 - No `waitForTimeout`. Use web-first assertions (`await expect(...)`) and `waitForResponse` set up before the action.
 - Create test data through the API, not the UI, unless the UI flow is what is being tested.
 - One behavior per test; tag every test `@smoke` or `@regression` plus an area tag (`@orders`, `@reports`, `@roles`).

@@ -17,6 +17,7 @@ Every screen or major component of the portal gets one class in `pages/`. Tests 
 6. **Generic methods go in `BasePage`** only when at least two pages need them. Do not add "for later" helpers.
 7. **Never log secrets** passed to a method (passwords, tokens).
 8. One class per file, file name = class name (`OrdersPage.ts`).
+9. **Tests never call `page.getBy…`.** They use the page object's fields; if a field is missing, add it to the page first. Page-level checks such as `expect(page).toHaveURL(...)` are fine in tests.
 
 ## Template
 
