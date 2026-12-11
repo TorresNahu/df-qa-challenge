@@ -1,6 +1,5 @@
-import { test as setup, expect } from '@playwright/test';
+import { test as setup, expect } from '../../fixtures/login-fixture';
 import { roles, uiSessionPath } from '../../fixtures/roles';
-import { LoginPage } from '../../pages/LoginPage';
 
 /**
  * Logs in through the UI once per role and saves the browser session (localStorage "jwt", "userInfo")
@@ -10,14 +9,13 @@ import { LoginPage } from '../../pages/LoginPage';
  */
 
 for (const role of roles) {
-  setup(`UI login as ${role.name}`, { tag: ['@smoke', '@regression', '@roles'] }, async ({ page }) => {
+  setup(`UI login as ${role.name}`, { tag: ['@smoke', '@regression', '@roles'] }, async ({ page, loginPage }) => {
     const userName = process.env[role.userEnv];
     const password = process.env[role.passwordEnv];
     if (!userName || !password) {
       throw new Error(`${role.userEnv} / ${role.passwordEnv} are not set. Add them to config/.env.<env> (local) or to CI secrets.`);
     }
 
-    const loginPage = new LoginPage(page);
     await loginPage.goto();
 
     const loginResponse = page.waitForResponse((r) => r.url().includes('/auth/login') && r.request().method() === 'POST');

@@ -1,9 +1,7 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../../pages/HomePage';
+import { test, expect } from '../../fixtures/login-fixture';
 
 test.describe('Login session', () => {
-  test('saved session opens the homepage without asking to log in', { tag: ['@smoke', '@roles'] }, async ({ page }) => {
-    const homePage = new HomePage(page);
+  test('saved session opens the homepage without asking to log in', { tag: ['@smoke', '@roles'] }, async ({ page, homePage }) => {
     await homePage.goto();
 
     await expect(page).toHaveURL(/\/homepage$/);
