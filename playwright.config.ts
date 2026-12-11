@@ -29,8 +29,9 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  /* All generated output (report, traces, sessions) lives in the hidden .playwright/ folder. */
+  reporter: [['html', { outputFolder: '.playwright/report' }]],
+  outputDir: '.playwright/results',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Traces store request headers (bearer token), so none on CI, where the report is uploaded. */
@@ -53,7 +54,7 @@ export default defineConfig({
 
     /*
      * Authenticated API tests. api-setup logs in once per role (tests/api/auth.setup.ts)
-     * and saves the token to playwright/.auth/<env>/<role>.json.
+     * and saves the token to .playwright/auth/<env>/<role>.json.
      * Traces are off: they would store the password and the bearer token, and CI uploads the report.
      */
     {

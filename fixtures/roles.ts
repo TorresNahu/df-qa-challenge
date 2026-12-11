@@ -28,11 +28,11 @@ const testEnv = process.env.TEST_ENV ?? 'dev';
 
 export function apiSessionPath(role: Role | string): string {
   const name = typeof role === 'string' ? role : role.name;
-  return path.resolve(__dirname, '..', 'playwright', '.auth', testEnv, `${name}.json`);
+  return path.resolve(__dirname, '..', '.playwright', 'auth', testEnv, `${name}.json`);
 }
 
-/** playwright/.auth/<env>/<role>.ui.json: browser storageState (token in localStorage "jwt"), gitignored. */
+/** .playwright/auth/<env>/<role>.ui.json: browser storageState (token in localStorage "jwt"), gitignored. */
 export function uiSessionPath(role: Role | string): string {
   const name = typeof role === 'string' ? role : role.name;
-  return path.resolve(__dirname, '..', 'playwright', '.auth', testEnv, `${name}.ui.json`);
+  return path.resolve(__dirname, '..', '.playwright', 'auth', testEnv, `${name}.ui.json`);
 }

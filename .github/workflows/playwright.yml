@@ -30,16 +30,18 @@ jobs:
     - name: Run API tests
       run: npm run dev:api
       env:
-        PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/api
+        PLAYWRIGHT_HTML_OUTPUT_DIR: .playwright/report/api
     - name: Run UI tests
       # Still runs when the API tests fail, but not when the type check failed (Chromium would not be installed).
       if: ${{ !cancelled() && steps.typecheck.outcome == 'success' }}
       run: npx playwright test --project=chromium
       env:
-        PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/ui
+        PLAYWRIGHT_HTML_OUTPUT_DIR: .playwright/report/ui
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
         name: playwright-report
-        path: playwright-report/
+        path: .playwright/report/
+        # .playwright is a hidden folder; upload-artifact skips hidden files unless told otherwise.
+        include-hidden-files: true
         retention-days: 30

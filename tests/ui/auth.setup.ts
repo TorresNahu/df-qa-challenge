@@ -3,7 +3,7 @@ import { roles, uiSessionPath } from '../../fixtures/roles';
 
 /**
  * Logs in through the UI once per role and saves the browser session (localStorage "jwt", "userInfo")
- * to playwright/.auth/<env>/<role>.ui.json for the UI projects.
+ * to .playwright/auth/<env>/<role>.ui.json for the UI projects.
  * Never log the username or the password.
  */
 

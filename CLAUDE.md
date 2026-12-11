@@ -14,7 +14,7 @@ QA automation for the Digital Forces "portal" (React frontend, Java backend with
 - Scripts are named `<env>:<action>`: `npm run dev:test` / `npm run stg:test`, `npm run dev:debug`; filters go after `--`, e.g. `npm run stg:test -- --grep @smoke`
 - API only: `npm run dev:api` / `npm run stg:api`
 - Smoke: `npx playwright test --grep @smoke`
-- Debug: `npx playwright test --ui` / open traces with `npx playwright show-trace`
+- Debug: `npx playwright test --ui` / open traces with `npx playwright show-trace`; last report: `npx playwright show-report .playwright/report`
 
 ## Layout
 - `tests/ui/` UI specs, `tests/api/` API specs, `tests/seed.spec.ts` login seed for the agents

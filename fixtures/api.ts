@@ -3,7 +3,7 @@ import { test as base, type APIRequestContext } from '@playwright/test';
 import { roles, apiSessionPath, type ApiSession } from './roles';
 
 /**
- * Tokens come from playwright/.auth/<env>/<role>.json, written by tests/api/auth.setup.ts.
+ * Tokens come from .playwright/auth/<env>/<role>.json, written by tests/api/auth.setup.ts.
  * Never log the token or the Authorization header.
  */
 
