@@ -16,7 +16,7 @@ QA automation for the Digital Forces "portal" (React frontend, Java backend with
 
 ## Layout
 - `tests/ui/` UI specs, `tests/api/` API specs, `tests/seed.spec.ts` login seed for the agents
-- `pages/` page objects (one class per page or major component)
+- `pages/` page objects (one class per page or major component); every page extends `BasePage` (see the `page-objects` skill)
 - `fixtures/` custom fixtures (auth per role, API client, test data)
 - `specs/` Markdown test plans from the planner (review before generating)
 - `docs/` functional map, glossary, roles matrix, API inventory, findings
@@ -26,6 +26,7 @@ QA automation for the Digital Forces "portal" (React frontend, Java backend with
 - Credentials only in `.env` (gitignored). Never print, log or commit them.
 - Shared dev database: create data only with the prefix `QA-NT-` and delete only that data.
 - Locators: `getByTestId` > `getByRole` > `getByLabel`. No XPath, no CSS chains tied to layout.
+- Page locators are `readonly` fields assigned in the constructor; no assertions in page objects.
 - No `waitForTimeout`. Use web-first assertions (`await expect(...)`) and `waitForResponse` set up before the action.
 - Create test data through the API, not the UI, unless the UI flow is what is being tested.
 - One behavior per test; tag every test `@smoke` or `@regression` plus an area tag (`@orders`, `@reports`, `@roles`).
