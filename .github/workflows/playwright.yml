@@ -8,6 +8,13 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      # Environment under test. Values: repository variables and secrets (Settings > Secrets and variables > Actions).
+      TEST_ENV: dev
+      BASE_URL: ${{ vars.BASE_URL }}
+      BASE_API_URL: ${{ vars.BASE_API_URL }}
+      STANDARD_USER: ${{ secrets.STANDARD_USER }}
+      STANDARD_PASSWORD: ${{ secrets.STANDARD_PASSWORD }}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -20,19 +27,12 @@ jobs:
     - name: Run API tests
       run: npm run test:api
       env:
-        # Repository variable and secrets (Settings > Secrets and variables > Actions).
-        BASE_API_URL: ${{ vars.BASE_API_URL }}
         PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/api
-        STANDARD_USER: ${{ secrets.STANDARD_USER }}
-        STANDARD_PASSWORD: ${{ secrets.STANDARD_PASSWORD }}
     - name: Run UI tests
       if: ${{ !cancelled() }}
       run: npx playwright test --project=chromium
       env:
-        BASE_URL: ${{ vars.BASE_URL }}
         PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/ui
-        STANDARD_USER: ${{ secrets.STANDARD_USER }}
-        STANDARD_PASSWORD: ${{ secrets.STANDARD_PASSWORD }}
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
