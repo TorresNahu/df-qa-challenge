@@ -1,5 +1,5 @@
 import type { Response } from '@playwright/test';
-import { test, expect, newUser } from '../../fixtures/users-fixture';
+import { test, expect, newUser } from '../../support/fixtures/users-fixture';
 
 /**
  * User create/delete through the Users screen. Users are QA-NT- prefixed, use @example.com emails

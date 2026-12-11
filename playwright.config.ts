@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 import dotenv from 'dotenv';
 import path from 'path';
-import { uiSessionPath } from './fixtures/roles';
+import { uiSessionPath } from './support/fixtures/roles';
 // Environment: TEST_ENV (default dev) selects config/.env.<env>. Values already set (for example in CI) win over the file.
 const testEnv = process.env.TEST_ENV ?? 'dev';
 dotenv.config({ path: path.resolve(__dirname, 'config', `.env.${testEnv}`), quiet: true });

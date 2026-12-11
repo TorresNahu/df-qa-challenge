@@ -1,4 +1,4 @@
-import { test, expect } from '../../fixtures/login-fixture';
+import { test, expect } from '../../support/fixtures/login-fixture';
 
 test.describe('Homepage tests', () => {
   test('shows the Homepage heading and the Home link in the sidebar', { tag: ['@smoke', '@homepage'] }, async ({ homePage }) => {

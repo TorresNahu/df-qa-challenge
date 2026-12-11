@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { test as setup, expect } from '@playwright/test';
-import { roles, apiSessionPath, type ApiSession } from '../../fixtures/roles';
+import { roles, apiSessionPath, type ApiSession } from '../../support/fixtures/roles';
 
 /**
  * Logs in once per role through POST /auth/login and saves the bearer token to .playwright/auth/<env>/<role>.json.

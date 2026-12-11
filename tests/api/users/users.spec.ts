@@ -1,4 +1,4 @@
-import { test, expect, newUser, findUserId } from '../../../fixtures/users-fixture';
+import { test, expect, newUser, findUserId } from '../../../support/fixtures/users-fixture';
 
 /** User create/delete through the AUTH API. Every user is QA-NT- prefixed and removed after the test. */
 

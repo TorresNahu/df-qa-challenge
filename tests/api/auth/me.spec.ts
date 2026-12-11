@@ -1,4 +1,4 @@
-import { test, expect } from '../../../fixtures/api';
+import { test, expect } from '../../../support/fixtures/api';
 
 /**
  * Authenticated smoke check: the saved token for the "standard" role identifies that user.

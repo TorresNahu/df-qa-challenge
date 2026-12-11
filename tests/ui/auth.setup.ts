@@ -1,5 +1,5 @@
-import { test as setup, expect } from '../../fixtures/login-fixture';
-import { roles, uiSessionPath } from '../../fixtures/roles';
+import { test as setup, expect } from '../../support/fixtures/login-fixture';
+import { roles, uiSessionPath } from '../../support/fixtures/roles';
 
 /**
  * Logs in through the UI once per role and saves the browser session (localStorage "jwt", "userInfo")

@@ -27,7 +27,7 @@ export const test = base.extend<{ apiAs: ApiAs }>({
 
     await use(async (roleName) => {
       if (!roles.some((r) => r.name === roleName)) {
-        throw new Error(`Unknown role "${roleName}". Known roles: ${roles.map((r) => r.name).join(', ')} (fixtures/roles.ts).`);
+        throw new Error(`Unknown role "${roleName}". Known roles: ${roles.map((r) => r.name).join(', ')} (support/fixtures/roles.ts).`);
       }
       const { token } = readSession(roleName);
       const context = await playwright.request.newContext({
