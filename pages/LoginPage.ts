@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
-/** Portal login screen (/login). Never log the credentials passed to login(). */
+/** Never log the credentials passed to login(). */
 export class LoginPage extends BasePage {
   protected readonly path = '/login';
 

@@ -11,7 +11,6 @@ export interface CreatedUser extends NewUser {
   userDbId: string;
 }
 
-/** Unique QA-NT test user data. */
 export function newUser(): NewUser {
   const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
   return {

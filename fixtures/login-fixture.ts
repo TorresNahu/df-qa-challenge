@@ -3,11 +3,7 @@ import { LoginPage } from '../pages/LoginPage';
 import { HomePage } from '../pages/HomePage';
 
 /**
- * Main fixture: page objects every UI area needs, plus apiAs(role) from fixtures/api.ts.
  * Area fixtures extend this one (loginTest.extend<...>) and add their own pages.
- *
- *   import { test, expect } from '../../fixtures/login-fixture';
- *   test('...', async ({ homePage, apiAs }) => { ... });
  */
 
 type LoginFixture = {

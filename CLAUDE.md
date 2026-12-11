@@ -30,6 +30,7 @@ QA automation for the Digital Forces "portal" (React frontend, Java backend with
 - Locators: `getByTestId` > `getByRole` > `getByLabel`. No XPath, no CSS chains tied to layout.
 - Page locators are `readonly` fields assigned in the constructor; tests use those fields and never call `page.getBy…` directly. No assertions in page objects.
 - Tests get page objects from fixtures (`fixtures/login-fixture.ts` or an area fixture that extends it), never with `new`.
+- Comments explain the why the code cannot show (workarounds, known bugs, non-obvious choices); complex logic always gets one. No comments that restate the code.
 - No `waitForTimeout`. Use web-first assertions (`await expect(...)`) and `waitForResponse` set up before the action.
 - Create test data through the API, not the UI, unless the UI flow is what is being tested.
 - One behavior per test; tag every test `@smoke` or `@regression` plus an area tag (`@orders`, `@reports`, `@roles`, `@users`, `@homepage`, `@health`).

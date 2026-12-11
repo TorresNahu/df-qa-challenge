@@ -9,7 +9,6 @@ export interface NewUser {
   nickName: string;
 }
 
-/** Users screen (/users): user list, Create user modal and the row menu. */
 export class UsersPage extends BasePage {
   protected readonly path = '/users';
 

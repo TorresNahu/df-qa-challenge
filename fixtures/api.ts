@@ -3,14 +3,6 @@ import { test as base, type APIRequestContext } from '@playwright/test';
 import { roles, apiSessionPath, type ApiSession } from './roles';
 
 /**
- * API fixtures for authenticated tests.
- *
- *   import { test, expect } from '../../fixtures/api';
- *   test('...', async ({ apiAs }) => {
- *     const api = await apiAs('standard');
- *     const res = await api.get('/auth/User/me');
- *   });
- *
  * Tokens come from playwright/.auth/<env>/<role>.json, written by tests/api/auth.setup.ts.
  * Never log the token or the Authorization header.
  */
