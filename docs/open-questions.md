@@ -17,3 +17,7 @@ Unknown behavior that needs an answer from the team before it is tested or turne
 ## Monitoring
 
 7. **LogRocket in test runs.** The portal loads what looks like LogRocket (localStorage `_lr_id_`, sessionStorage `__lr_navigation_history_v1`, cookies `_lr_hb_…`, `_lr_tabs_…`), so every UI test run may be recorded as a real user session. Should automated tests block LogRocket requests to keep its data clean, or keep them so sessions from test runs can be replayed? Is the password field masked in the recordings? (2026-12-11)
+
+## Dates
+
+8. **Portal time zone.** The homepage shows "Today's tickets - MM/DD/YYYY". The tests compute "today" in America/Chicago (`BasePage.todayDate()`). Is Chicago the time zone the portal uses for "today" (for every customer and plant), or does it use the plant's time zone or the server's? Near midnight a wrong time zone makes the date check fail for up to an hour. (2026-12-11)
