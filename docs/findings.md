@@ -33,3 +33,19 @@ Actual: It is exposed as `button` with no name: no `aria-label`, `aria-labelledb
 Evidence: accessibility tree on 2026-12-11 14:43 UTC (Chromium, Playwright 1.65.2): `textbox "Login ID"`, `textbox "Password"`, `button` (no name), `button "Forgot Password" [disabled]`, `button "Sign In"`.
 Likely cause (hypothesis): an icon-only MUI `IconButton` rendered without an `aria-label`.
 Question for the team (yes/no): Does the portal need to meet WCAG 2.2 AA?
+
+<a id="f-03"></a>
+### F-03: POST /auth/User returns an empty userDbId for the user it creates
+Type: Inconsistency (the response content is not documented beyond its type)
+Status: Open. Covered by `tests/api/users/users.spec.ts` ("POST /auth/User returns the new user's id", marked `test.fail()`).
+Severity: Low: users are created correctly, but a client cannot use the response to refer to the new user and needs a second lookup.
+Environment: dev, 2026-12-11, role standard (userType "Standard", visibility "Global"), API only
+Steps:
+1. `POST /auth/User` with a bearer token and body `{ "userName": "QA-NT-user-<suffix>", "userType": "Standard", "fullName": "...", "email": "qa-nt-user-<suffix>@example.com", "title": "...", "nickName": "..." }`.
+2. Read `userDbId` in the response.
+3. `GET /auth/User` and find the same `userName`.
+Expected: Status 200 and the response's `userDbId` is the id of the created user (source: assumption; Swagger documents the 200 response as `UserProfileDTO`, which has `userDbId`).
+Actual: Status 200, `userDbId` is `00000000-0000-0000-0000-000000000000`. The user exists with a real id: `GET /auth/User/00000000-…` returns 404, while `GET /auth/User` lists it with its own id and state `Invited`.
+Evidence: test run on 2026-12-11 ~17:42 UTC. Three users created in that run (`QA-NT-user-1797010926849-z0yx`, `QA-NT-user-1797010926853-erjq`, `QA-NT-user-1797010927198-9gko`) all got the empty id in the response and real ids in the list (`2b8fbb12-…`, `419e8ada-…`, `11e26d21-…`); they were deleted by id afterwards (DELETE 200, then GET 404).
+Likely cause (hypothesis): the endpoint returns the request DTO (whose `userDbId` is the default empty Guid) instead of the saved entity.
+Question for the team (yes/no): Should `POST /auth/User` return the created user's `userDbId`?
