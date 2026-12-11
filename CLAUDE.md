@@ -29,9 +29,10 @@ QA automation for the Digital Forces "portal" (React frontend, Java backend with
 - Shared dev database: create data only with the prefix `QA-NT-` and delete only that data.
 - Locators: `getByTestId` > `getByRole` > `getByLabel`. No XPath, no CSS chains tied to layout.
 - Page locators are `readonly` fields assigned in the constructor; tests use those fields and never call `page.getBy…` directly. No assertions in page objects.
+- Tests get page objects from fixtures (`fixtures/login-fixture.ts` or an area fixture that extends it), never with `new`.
 - No `waitForTimeout`. Use web-first assertions (`await expect(...)`) and `waitForResponse` set up before the action.
 - Create test data through the API, not the UI, unless the UI flow is what is being tested.
-- One behavior per test; tag every test `@smoke` or `@regression` plus an area tag (`@orders`, `@reports`, `@roles`).
+- One behavior per test; tag every test `@smoke` or `@regression` plus an area tag (`@orders`, `@reports`, `@roles`, `@users`, `@homepage`, `@health`).
 - One stored session per role (`storageState`) created in a setup project.
 - Never change an assertion to make a test pass. If the app looks wrong, write it up as a finding in `docs/findings.md` and mark the test `test.fail()` with a link to the finding.
 - Healer agent: may fix locators and waits only. Any change to expected values needs my review.

@@ -18,6 +18,7 @@ Every screen or major component of the portal gets one class in `pages/`. Tests 
 7. **Never log secrets** passed to a method (passwords, tokens).
 8. One class per file, file name = class name (`OrdersPage.ts`).
 9. **Tests never call `page.getBy…`.** They use the page object's fields; if a field is missing, add it to the page first. Page-level checks such as `expect(page).toHaveURL(...)` are fine in tests.
+10. **Page objects come from fixtures, never `new` in a test.** `fixtures/login-fixture.ts` provides `loginPage`, `homePage` and `apiAs`. Each area gets `fixtures/<area>-fixture.ts` that extends it (`loginTest.extend<AreaFixture>`) and adds its pages; specs import `test` and `expect` from that file. Register every new page in a fixture.
 
 ## Template
 
@@ -52,11 +53,25 @@ Reference implementation: `pages/LoginPage.ts`.
 ## Using it in a test
 
 ```ts
-import { test, expect } from '@playwright/test';
-import { ExamplePage } from '../../pages/ExamplePage';
+// fixtures/example-fixture.ts
+import { test as loginTest } from './login-fixture';
+import { ExamplePage } from '../pages/ExamplePage';
 
-test('search shows results', { tag: ['@regression', '@orders'] }, async ({ page }) => {
-  const examplePage = new ExamplePage(page);
+type ExampleFixture = { examplePage: ExamplePage };
+
+export const test = loginTest.extend<ExampleFixture>({
+  examplePage: async ({ page }, use) => {
+    await use(new ExamplePage(page));
+  },
+});
+export { expect } from '@playwright/test';
+```
+
+```ts
+// tests/ui/example.spec.ts
+import { test, expect } from '../../fixtures/example-fixture';
+
+test('search shows results', { tag: ['@regression', '@orders'] }, async ({ examplePage }) => {
   await examplePage.goto();
   await examplePage.search('QA-NT-001');
   await expect(examplePage.exampleResultsTable).toContainText('QA-NT-001');
