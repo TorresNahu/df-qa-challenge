@@ -1,5 +1,5 @@
 ---
-name: reporte-bug
+name: bug-report
 description: Use when I find something that looks wrong in the portal and want a reproducible bug report or finding with evidence. Appends to docs/findings.md.
 ---
 

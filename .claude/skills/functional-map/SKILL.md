@@ -1,5 +1,5 @@
 ---
-name: mapa-funcional
+name: functional-map
 description: Use when exploring a module or screen of the Digital Forces portal to document what it does: screens, roles, fields, rules, data and open questions. Output goes to docs/functional-map.md.
 ---
 
@@ -22,6 +22,6 @@ Risks: what would hurt the plant if it broke (time, trucks, wrong orders, wrong 
 Open questions: closed questions (yes/no or A/B).
 ```
 
-5. New terms go to `docs/glossary.md`. Findings that look like bugs go through the `reporte-bug` skill.
+5. New terms go to `docs/glossary.md`. Findings that look like bugs go through the `bug-report` skill.
 6. Never fill a gap with a guess: write "Unknown" and add an open question.
 7. At the end, tell me what you mapped, what is uncertain and how long it took.

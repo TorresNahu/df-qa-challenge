@@ -1,5 +1,5 @@
 ---
-name: preguntas-cerradas
+name: closed-questions
 description: Use when I want to send questions to Rick, Andrés or Martín. Collects open questions from docs/open-questions.md and my notes and rewrites them as short closed questions (yes/no or A/B) grouped by topic.
 ---
 
