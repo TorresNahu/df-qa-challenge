@@ -96,7 +96,8 @@ export default defineConfig({
     {
       name: 'chromium',
       testIgnore: '**/api/**',
-      dependencies: ['ui-setup'],
+      // api-setup too: UI tests create and delete test data through apiAs().
+      dependencies: ['ui-setup', 'api-setup'],
       use: {
         ...devices['Desktop Chrome'],
         baseURL: process.env.BASE_URL,

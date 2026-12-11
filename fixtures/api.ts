@@ -30,7 +30,7 @@ function readSession(roleName: string): ApiSession {
 }
 
 export const test = base.extend<{ apiAs: ApiAs }>({
-  apiAs: async ({ playwright, baseURL }, use) => {
+  apiAs: async ({ playwright }, use) => {
     const contexts: APIRequestContext[] = [];
 
     await use(async (roleName) => {
@@ -39,7 +39,8 @@ export const test = base.extend<{ apiAs: ApiAs }>({
       }
       const { token } = readSession(roleName);
       const context = await playwright.request.newContext({
-        baseURL: baseURL ?? process.env.BASE_API_URL,
+        // Always the API host: in UI projects the project baseURL is the portal.
+        baseURL: process.env.BASE_API_URL,
         extraHTTPHeaders: { Authorization: `Bearer ${token}` },
       });
       contexts.push(context);
