@@ -11,7 +11,7 @@ import { roles, apiSessionPath, type ApiSession } from './roles';
  *     const res = await api.get('/auth/User/me');
  *   });
  *
- * Tokens come from playwright/.auth/<role>.json, written by tests/api/auth.setup.ts.
+ * Tokens come from playwright/.auth/<env>/<role>.json, written by tests/api/auth.setup.ts.
  * Never log the token or the Authorization header.
  */
 

@@ -4,10 +4,9 @@ import { test as setup, expect } from '@playwright/test';
 import { roles, apiSessionPath, type ApiSession } from '../../fixtures/roles';
 
 /**
- * Logs in once per role through POST /auth/login and saves the bearer token to playwright/.auth/<role>.json.
+ * Logs in once per role through POST /auth/login and saves the bearer token to playwright/.auth/<env>/<role>.json.
  * Each login seems to create a token record on the shared DEV database, so a saved token is reused
  * while it is valid for at least MIN_REMAINING_MS more.
- * Tagged @smoke and @regression so it still runs when a run is filtered by either tag.
  * Never log the token, the username or the password.
  */
 

@@ -2,7 +2,7 @@ import { test, expect, type APIResponse } from '@playwright/test';
 import { apis } from './data/apis';
 
 /**
- * API health checks against the DEV environment.
+ * API health checks against the environment selected by TEST_ENV.
  * Read-only GETs, no browser, no login. Run with `npm run test:api`.
  */
 
@@ -49,7 +49,7 @@ for (const api of apis) {
     };
 
     if (api.knownIssue) {
-      // Known bug, see docs/findings.md#f-01 (Reports API: 500, reports-api:8080 connection refused).
+      // Known bug: see the finding in api.knownIssue.findingId (docs/findings.md).
       // Skipped with fixme so CI stays green; remove knownIssue from tests/api/data/apis.ts once fixed.
       test.fixme(title, {
         ...details,

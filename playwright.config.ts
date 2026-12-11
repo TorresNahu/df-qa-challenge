@@ -33,14 +33,11 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
-
     /* Traces store request headers (bearer token), so none on CI, where the report is uploaded. */
     trace: process.env.CI ? 'off' : 'retain-on-failure',
   },
 
-  /* Configure projects for major browsers */
+  /* Projects: API checks (no browser), API and UI login setups, UI tests on Chromium. */
   projects: [
     /* API health checks: no browser, no login. Run with `npm run test:api`. */
     {
@@ -56,7 +53,7 @@ export default defineConfig({
 
     /*
      * Authenticated API tests. api-setup logs in once per role (tests/api/auth.setup.ts)
-     * and saves the token to playwright/.auth/<role>.json.
+     * and saves the token to playwright/.auth/<env>/<role>.json.
      * Traces are off: they would store the password and the bearer token, and CI uploads the report.
      */
     {
@@ -104,32 +101,5 @@ export default defineConfig({
         storageState: uiSessionPath('standard'),
       },
     },
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
   ],
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
 });
