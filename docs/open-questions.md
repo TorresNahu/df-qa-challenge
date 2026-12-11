@@ -13,3 +13,7 @@ Unknown behavior that needs an answer from the team before it is tested or turne
 4. **Roles.** Which roles exist in the portal? The QA user logs in with `userType "Standard"` and `visibility "Global"`, and the token has no role claim. Is that user an admin, or is admin a different `userType`? (2026-12-10)
 5. **Token records.** Does every `POST /auth/login` create a token record in the database? Two separate logins returned the same token (same expiry, 2026-12-16 19:01 UTC), so it looks like the active token is reused. The test setup logs in at most once per run and reuses a saved token. (2026-12-10)
 6. **Logout after runs.** Should automated runs call `POST /auth/logout` at the end, or keep the token until it expires (7 days)? Logging out would invalidate the token for any other session of the same user. (2026-12-10)
+
+## Monitoring
+
+7. **LogRocket in test runs.** The portal loads what looks like LogRocket (localStorage `_lr_id_`, sessionStorage `__lr_navigation_history_v1`, cookies `_lr_hb_…`, `_lr_tabs_…`), so every UI test run may be recorded as a real user session. Should automated tests block LogRocket requests to keep its data clean, or keep them so sessions from test runs can be replayed? Is the password field masked in the recordings? (2026-12-11)
