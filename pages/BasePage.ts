@@ -10,4 +10,14 @@ export abstract class BasePage {
   async goto() {
     await this.page.goto(this.path);
   }
+
+  /** Today's date in the portal's format (MM/DD/YYYY), taken in Chicago time. */
+  todayDate(): string {
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago',
+      month: '2-digit',
+      day: '2-digit',
+      year: 'numeric',
+    }).format(new Date());
+  }
 }

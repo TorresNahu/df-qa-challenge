@@ -1,12 +1,14 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../../pages/HomePage';
+import { test, expect } from '../../fixtures/login-fixture';
 
 test.describe('Homepage tests', () => {
-  test('shows the Homepage heading and the Home link in the sidebar', { tag: ['@smoke', '@roles'] }, async ({ page }) => {
-    const homePage = new HomePage(page);
+  test('shows the Homepage heading and the Home link in the sidebar', { tag: ['@smoke', '@homepage'] }, async ({ homePage }) => {
     await homePage.goto();
-
     await expect(homePage.homepageHeading).toBeVisible();
     await expect(homePage.navSidebarHome).toBeVisible();
+  });
+
+  test("shows today's date in the Today's tickets heading", { tag: ['@smoke', '@homepage'] }, async ({ homePage }) => {
+    await homePage.goto();
+    await expect(homePage.homepageTicketsHeading).toContainText(homePage.todayDate());
   });
 });
