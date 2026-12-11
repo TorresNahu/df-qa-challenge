@@ -1,7 +1,7 @@
 import path from 'path';
 
 /**
- * Test users, one per role. Credentials come from config/.env (local) or CI secrets.
+ * Test users, one per role. Credentials come from config/.env.<env> (local) or CI secrets.
  * Add a role here when the team confirms it exists (see docs/open-questions.md).
  */
 export interface Role {
@@ -25,14 +25,17 @@ export interface ApiSession {
   expiresAt: string;
 }
 
-/** playwright/.auth/<role>.json, gitignored. */
+/** Sessions are per environment: a dev token must never be reused on stg. */
+const testEnv = process.env.TEST_ENV ?? 'dev';
+
+/** playwright/.auth/<env>/<role>.json, gitignored. */
 export function apiSessionPath(role: Role | string): string {
   const name = typeof role === 'string' ? role : role.name;
-  return path.resolve(__dirname, '..', 'playwright', '.auth', `${name}.json`);
+  return path.resolve(__dirname, '..', 'playwright', '.auth', testEnv, `${name}.json`);
 }
 
-/** playwright/.auth/<role>.ui.json: browser storageState (token in localStorage "jwt"), gitignored. */
+/** playwright/.auth/<env>/<role>.ui.json: browser storageState (token in localStorage "jwt"), gitignored. */
 export function uiSessionPath(role: Role | string): string {
   const name = typeof role === 'string' ? role : role.name;
-  return path.resolve(__dirname, '..', 'playwright', '.auth', `${name}.ui.json`);
+  return path.resolve(__dirname, '..', 'playwright', '.auth', testEnv, `${name}.ui.json`);
 }

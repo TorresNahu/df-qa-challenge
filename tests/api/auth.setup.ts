@@ -43,7 +43,7 @@ for (const role of roles) {
     const userName = process.env[role.userEnv];
     const password = process.env[role.passwordEnv];
     if (!userName || !password) {
-      throw new Error(`${role.userEnv} / ${role.passwordEnv} are not set. Add them to config/.env (local) or to CI secrets.`);
+      throw new Error(`${role.userEnv} / ${role.passwordEnv} are not set. Add them to config/.env.<env> (local) or to CI secrets.`);
     }
 
     const response = await request.post('/auth/login', { data: { userName, password } });
