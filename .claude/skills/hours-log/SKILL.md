@@ -1,12 +1,12 @@
 ---
-name: registro-horas
-description: Use when I log a work block or ask for the weekly hours report for Digital Forces. Keeps notes/horas.md and produces a consistent weekly report in English.
+name: hours-log
+description: Use when I log a work block or ask for the weekly hours report for Digital Forces. Keeps notes/hours.md and produces a consistent weekly report in English.
 ---
 
 # Hours log
 
 ## Logging a block
-Append to `notes/horas.md`:
+Append to `notes/hours.md`:
 `| date | start-end (ART) | hours | area | concrete task done |`
 Ask me for start/end if I didn't give them. Task descriptions must be specific (e.g. "Mapped Orders module: 3 roles, 14 fields, 2 findings"), never generic or repeated.
 

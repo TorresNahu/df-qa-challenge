@@ -1,10 +1,14 @@
 
 # Playwright
 node_modules/
-/test-results/
-/playwright-report/
+/.playwright/
 /blob-report/
-/playwright/.cache/
-/playwright/.auth/
 
-config\.env
+.env
+*.env
+config/.env.*
+!config/.env.example
+
+# Local only: findings and open questions are not shared yet
+docs/findings.md
+docs/open-questions.md

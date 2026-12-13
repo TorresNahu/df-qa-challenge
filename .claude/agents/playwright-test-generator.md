@@ -25,6 +25,12 @@ application behavior.
   - Includes a comment with the step text before each step execution. Do not duplicate comments if step requires
     multiple actions.
   - Always use best practices from the log when generating tests.
+  - Read `.claude/skills/page-objects/SKILL.md`. Import `test` and `expect` from the area fixture (start from the
+    seed's import, `support/fixtures/login-fixture.ts`) and take page objects as fixture parameters (`{ homePage }`), never
+    `new`. Use the page objects' fields for every interaction and assertion they already cover.
+  - You cannot edit `support/pages/` or `support/fixtures/`. When a page object, a fixture or a locator field is missing, use an
+    inline locator (`getByTestId` > `getByRole` > `getByLabel`), put `// TODO page-object: <Page>.<fieldName>` on the
+    line above it, and list those fields at the end of your reply so they can be moved into the page object.
 
    <example-generation>
    For following plan:

@@ -1,5 +1,5 @@
 ---
-name: inventario-api
+name: api-inventory
 description: Use when given the Swagger/OpenAPI of the Digital Forces portal to build an inventory of endpoints with auth, roles and risk, and to pick API test candidates. Output goes to docs/api-inventory.md.
 ---
 

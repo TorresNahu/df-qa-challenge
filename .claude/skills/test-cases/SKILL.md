@@ -1,5 +1,5 @@
 ---
-name: casos-de-prueba
+name: test-cases
 description: Use when writing test cases for a portal module or feature from the functional map, a user story or my notes. Produces prioritized test cases ready for Jira and for automation.
 ---
 
